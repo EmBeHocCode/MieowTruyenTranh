@@ -1,0 +1,69 @@
+@startuml MieowShop_UseCase_Admin
+!theme vibrant
+left to right direction
+
+actor "Admin" as Admin #Red
+
+rectangle "MIEOWSHOP - Quản trị hệ thống" {
+    
+    package "Quản lý Sách" #MistyRose {
+        usecase "Danh sách sách" as UC120
+        usecase "Thêm sách" as UC121
+        usecase "Sửa sách" as UC122
+        usecase "Xóa sách" as UC123
+        usecase "Quản lý tồn kho" as UC125
+    }
+    
+    package "Quản lý Danh mục" #Honeydew {
+        usecase "Danh sách danh mục" as UC130
+        usecase "Thêm/Sửa/Xóa danh mục" as UC131
+    }
+    
+    package "Quản lý Users" #AliceBlue {
+        usecase "Danh sách users" as UC140
+        usecase "Chỉnh sửa user" as UC142
+        usecase "Khóa tài khoản" as UC144
+        usecase "Thay đổi role" as UC145
+    }
+    
+    package "Quản lý Đơn hàng" #BurlyWood {
+        usecase "Xem đơn hàng" as UC110
+        usecase "Xác nhận đơn" as UC111
+        usecase "Cập nhật trạng thái" as UC112
+    }
+    
+    package "Khuyến mãi" #LemonChiffon {
+        usecase "Quản lý Coupons" as UC150
+        usecase "Quản lý Vouchers" as UC160
+    }
+    
+    package "Hệ thống" #Beige {
+        usecase "Cấu hình site" as UC170
+        usecase "Quản lý slider/popup" as UC171
+        usecase "Đối tác vận chuyển" as UC173
+        usecase "Xem thống kê" as UC174
+    }
+}
+
+Admin --> UC120
+Admin --> UC121
+Admin --> UC122
+Admin --> UC123
+Admin --> UC125
+Admin --> UC130
+Admin --> UC131
+Admin --> UC140
+Admin --> UC142
+Admin --> UC144
+Admin --> UC145
+Admin --> UC110
+Admin --> UC111
+Admin --> UC112
+Admin --> UC150
+Admin --> UC160
+Admin --> UC170
+Admin --> UC171
+Admin --> UC173
+Admin --> UC174
+
+@enduml

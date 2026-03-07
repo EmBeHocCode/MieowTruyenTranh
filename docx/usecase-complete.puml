@@ -1,0 +1,368 @@
+@startuml MieowShop_UseCase_Full
+!theme vibrant
+left to right direction
+
+' ===== ACTORS =====
+actor "Khách\n(Guest)" as Guest #LightBlue
+actor "Khách hàng\n(Customer)" as Customer #LightGreen
+actor "Nhân viên\n(Staff)" as Staff #Orange
+actor "Quản trị viên\n(Admin)" as Admin #Red
+actor "Hệ thống Email\n(Email System)" as Email #Gray
+
+' Actor inheritance
+Customer --|> Guest
+Staff --|> Customer
+Admin --|> Staff
+
+' ===== SYSTEM BOUNDARY =====
+rectangle "HỆ THỐNG MIEOWSHOP - COMIC BOOK STORE" {
+    
+    ' =====================================================
+    ' GUEST USE CASES
+    ' =====================================================
+    
+    package "👁 Xem Sản Phẩm" #LightBlue {
+        usecase (Xem trang chủ) as UC01
+        usecase (Xem danh sách sách) as UC02
+        usecase (Xem chi tiết sách) as UC03
+        usecase (Tìm kiếm sách) as UC04
+        usecase (Lọc theo danh mục) as UC05
+        usecase (Sắp xếp sản phẩm) as UC06
+        usecase (Xem khuyến mãi/deals) as UC07
+    }
+    
+    package "ℹ️ Thông Tin" #LightGreen {
+        usecase (Xem giới thiệu) as UC10
+        usecase (Xem liên hệ) as UC11
+        usecase (Gửi liên hệ) as UC12
+        usecase (Xem chính sách) as UC13
+        usecase (Xem hướng dẫn) as UC14
+    }
+    
+    package "⭐ Đánh Giá & Review" #LightYellow {
+        usecase (Xem đánh giá sách) as UC20
+        usecase (Xem đánh giá shop) as UC21
+    }
+    
+    ' =====================================================
+    ' CUSTOMER USE CASES (requires login)
+    ' =====================================================
+    
+    package "🔐 Xác Thực" #Wheat {
+        usecase (Đăng ký tài khoản) as UC30
+        usecase (Đăng nhập) as UC31
+        usecase (Quên mật khẩu) as UC32
+        usecase (Reset mật khẩu) as UC33
+        usecase (Đăng xuất) as UC34
+    }
+    
+    package "👤 Quản Lý Tài Khoản" #LightCyan {
+        usecase (Xem profile) as UC40
+        usecase (Cập nhật thông tin) as UC41
+        usecase (Đổi mật khẩu) as UC42
+        usecase (Upload avatar) as UC43
+        usecase (Quản lý địa chỉ) as UC44
+        usecase (Thêm địa chỉ) as UC45
+        usecase (Sửa địa chỉ) as UC46
+        usecase (Xóa địa chỉ) as UC47
+        usecase (Đặt địa chỉ mặc định) as UC48
+    }
+    
+    package "🛒 Giỏ Hàng" #LightSalmon {
+        usecase (Thêm vào giỏ hàng) as UC50
+        usecase (Xem giỏ hàng) as UC51
+        usecase (Cập nhật số lượng) as UC52
+        usecase (Xóa khỏi giỏ hàng) as UC53
+        usecase (Xóa toàn bộ giỏ hàng) as UC54
+    }
+    
+    package "❤️ Wishlist" #Pink {
+        usecase (Thêm vào wishlist) as UC60
+        usecase (Xem wishlist) as UC61
+        usecase (Xóa khỏi wishlist) as UC62
+        usecase (Thêm từ wishlist vào giỏ) as UC63
+    }
+    
+    package "📝 Đặt Hàng" #Khaki {
+        usecase (Chọn địa chỉ giao hàng) as UC70
+        usecase (Nhập thông tin nhận hàng) as UC71
+        usecase (Chọn phương thức thanh toán) as UC72
+        usecase (Áp dụng voucher) as UC73
+        usecase (Áp dụng phiếu giảm giá) as UC74
+        usecase (Xác nhận đơn hàng) as UC75
+        usecase (Thanh toán COD) as UC76
+        usecase (Thanh toán online) as UC77
+    }
+    
+    package "📦 Quản Lý Đơn Hàng" #LightSteelBlue {
+        usecase (Xem lịch sử đơn hàng) as UC80
+        usecase (Xem chi tiết đơn hàng) as UC81
+        usecase (Hủy đơn hàng) as UC82
+        usecase (Theo dõi đơn hàng) as UC83
+    }
+    
+    package "⭐ Đánh Giá Sản Phẩm" #LightGoldenRodYellow {
+        usecase (Viết đánh giá sách) as UC90
+        usecase (Chỉnh sửa đánh giá) as UC91
+        usecase (Xóa đánh giá) as UC92
+        usecase (Vote helpful review) as UC93
+    }
+    
+    package "🎫 Phiếu Giảm Giá" #Lavender {
+        usecase (Xem phiếu của tôi) as UC100
+        usecase (Sử dụng phiếu giảm giá) as UC101
+    }
+    
+    ' =====================================================
+    ' STAFF USE CASES
+    ' =====================================================
+    
+    package "📋 Quản Lý Đơn Hàng (Staff)" #BurlyWood {
+        usecase (Xem danh sách đơn hàng) as UC110
+        usecase (Xác nhận đơn hàng) as UC111
+        usecase (Cập nhật trạng thái đơn) as UC112
+        usecase (Hủy đơn hàng (staff)) as UC113
+    }
+    
+    ' =====================================================
+    ' ADMIN USE CASES
+    ' =====================================================
+    
+    package "📚 Quản Lý Sách" #MistyRose {
+        usecase (Xem danh sách sách) as UC120
+        usecase (Thêm sách mới) as UC121
+        usecase (Sửa thông tin sách) as UC122
+        usecase (Xóa sách) as UC123
+        usecase (Upload ảnh bìa) as UC124
+        usecase (Quản lý tồn kho) as UC125
+    }
+    
+    package "📂 Quản Lý Danh Mục" #Honeydew {
+        usecase (Xem danh sách danh mục) as UC130
+        usecase (Thêm danh mục) as UC131
+        usecase (Sửa danh mục) as UC132
+        usecase (Xóa danh mục) as UC133
+        usecase (Sắp xếp thứ tự) as UC134
+    }
+    
+    package "👥 Quản Lý Users" #AliceBlue {
+        usecase (Xem danh sách users) as UC140
+        usecase (Xem chi tiết user) as UC141
+        usecase (Chỉnh sửa user) as UC142
+        usecase (Xóa user) as UC143
+        usecase (Khóa/Mở khóa tài khoản) as UC144
+        usecase (Thay đổi role) as UC145
+    }
+    
+    package "🎟️ Quản Lý Phiếu Giảm Giá" #LemonChiffon {
+        usecase (Xem danh sách coupons) as UC150
+        usecase (Tạo coupon mới) as UC151
+        usecase (Sửa coupon) as UC152
+        usecase (Xóa coupon) as UC153
+        usecase (Phân phối coupon) as UC154
+        usecase (Xem lịch sử dùng coupon) as UC155
+    }
+    
+    package "🎫 Quản Lý Vouchers" #MintCream {
+        usecase (Xem danh sách vouchers) as UC160
+        usecase (Tạo voucher mới) as UC161
+        usecase (Sửa voucher) as UC162
+        usecase (Xóa voucher) as UC163
+        usecase (Xem lịch sử dùng voucher) as UC164
+    }
+    
+    package "⚙️ Quản Lý Hệ Thống" #Beige {
+        usecase (Cấu hình site) as UC170
+        usecase (Quản lý slider/banner) as UC171
+        usecase (Quản lý popup) as UC172
+        usecase (Quản lý đối tác vận chuyển) as UC173
+        usecase (Xem thống kê) as UC174
+        usecase (Quản lý đánh giá shop) as UC175
+    }
+    
+    package "📧 Email System" #LightGray {
+        usecase (Gửi email đăng ký) as UC180
+        usecase (Gửi email reset password) as UC181
+        usecase (Gửi email xác nhận đơn) as UC182
+        usecase (Gửi email thông báo) as UC183
+    }
+}
+
+' =====================================================
+' GUEST RELATIONSHIPS
+' =====================================================
+
+Guest --> UC01
+Guest --> UC02
+Guest --> UC03
+Guest --> UC04
+Guest --> UC05
+Guest --> UC06
+Guest --> UC07
+Guest --> UC10
+Guest --> UC11
+Guest --> UC12
+Guest --> UC13
+Guest --> UC14
+Guest --> UC20
+Guest --> UC21
+
+' Authentication
+Guest --> UC30
+Guest --> UC31
+Guest --> UC32
+
+' =====================================================
+' CUSTOMER RELATIONSHIPS
+' =====================================================
+
+Customer --> UC33
+Customer --> UC34
+Customer --> UC40
+Customer --> UC41
+Customer --> UC42
+Customer --> UC43
+Customer --> UC44
+Customer --> UC45
+Customer --> UC46
+Customer --> UC47
+Customer --> UC48
+
+' Shopping
+Customer --> UC50
+Customer --> UC51
+Customer --> UC52
+Customer --> UC53
+Customer --> UC54
+
+' Wishlist
+Customer --> UC60
+Customer --> UC61
+Customer --> UC62
+Customer --> UC63
+
+' Checkout
+Customer --> UC70
+Customer --> UC71
+Customer --> UC72
+Customer --> UC73
+Customer --> UC74
+Customer --> UC75
+Customer --> UC76
+Customer --> UC77
+
+' Order Management
+Customer --> UC80
+Customer --> UC81
+Customer --> UC82
+Customer --> UC83
+
+' Reviews
+Customer --> UC90
+Customer --> UC91
+Customer --> UC92
+Customer --> UC93
+
+' Coupons
+Customer --> UC100
+Customer --> UC101
+
+' =====================================================
+' STAFF RELATIONSHIPS
+' =====================================================
+
+Staff --> UC110
+Staff --> UC111
+Staff --> UC112
+Staff --> UC113
+
+' =====================================================
+' ADMIN RELATIONSHIPS
+' =====================================================
+
+' Books Management
+Admin --> UC120
+Admin --> UC121
+Admin --> UC122
+Admin --> UC123
+Admin --> UC124
+Admin --> UC125
+
+' Categories Management
+Admin --> UC130
+Admin --> UC131
+Admin --> UC132
+Admin --> UC133
+Admin --> UC134
+
+' Users Management
+Admin --> UC140
+Admin --> UC141
+Admin --> UC142
+Admin --> UC143
+Admin --> UC144
+Admin --> UC145
+
+' Coupons Management
+Admin --> UC150
+Admin --> UC151
+Admin --> UC152
+Admin --> UC153
+Admin --> UC154
+Admin --> UC155
+
+' Vouchers Management
+Admin --> UC160
+Admin --> UC161
+Admin --> UC162
+Admin --> UC163
+Admin --> UC164
+
+' System Management
+Admin --> UC170
+Admin --> UC171
+Admin --> UC172
+Admin --> UC173
+Admin --> UC174
+Admin --> UC175
+
+' =====================================================
+' EMAIL SYSTEM RELATIONSHIPS
+' =====================================================
+
+UC30 ..> UC180 : <<include>>
+UC32 ..> UC181 : <<include>>
+UC75 ..> UC182 : <<include>>
+UC111 ..> UC183 : <<include>>
+
+Email --> UC180
+Email --> UC181
+Email --> UC182
+Email --> UC183
+
+' =====================================================
+' USE CASE DEPENDENCIES
+' =====================================================
+
+' Cart dependencies
+UC50 ..> UC31 : <<extends>>
+UC51 ..> UC31 : <<extends>>
+
+' Checkout dependencies
+UC75 ..> UC51 : <<include>>
+UC75 ..> UC70 : <<include>>
+UC75 ..> UC72 : <<include>>
+
+' Address dependencies
+UC45 ..> UC44 : <<include>>
+UC46 ..> UC44 : <<include>>
+UC47 ..> UC44 : <<include>>
+
+' Review dependencies
+UC90 ..> UC81 : <<extends>>
+
+' Coupon dependencies
+UC101 ..> UC100 : <<include>>
+UC74 ..> UC101 : <<extends>>
+
+@enduml

@@ -1,0 +1,107 @@
+@startuml MieowShop_UseCase_Complete
+!theme vibrant
+top to bottom direction
+
+' ===== ACTORS =====
+actor Khách as Guest
+actor "Khách hàng" as Customer
+actor "Nhân viên" as Staff
+actor Admin
+actor Chủ as Owner
+
+' Actor hierarchy
+Customer --|> Guest
+Staff --|> Customer
+Admin --|> Staff
+Owner --|> Admin
+
+' ===== USE CASES =====
+
+' === GUEST (6) ===
+(Xem sản phẩm) as UC01
+(Tìm kiếm sách) as UC02
+(Xem chi tiết) as UC03
+(Xem đánh giá) as UC04
+(Đăng ký) as UC05
+(Đăng nhập) as UC06
+
+' === CUSTOMER (10) ===
+(Quản lý tài khoản) as UC10
+(Quản lý địa chỉ) as UC11
+(Giỏ hàng) as UC12
+(Wishlist) as UC13
+(Đặt hàng) as UC14
+(Thanh toán) as UC15
+(Xem đơn hàng) as UC16
+(Hủy đơn hàng) as UC17
+(Viết đánh giá) as UC18
+(Dùng voucher) as UC19
+
+' === STAFF (4) ===
+(Xem danh sách đơn) as UC20
+(Xác nhận đơn) as UC21
+(Cập nhật trạng thái) as UC22
+(Hủy đơn Staff) as UC23
+
+' === ADMIN (9) ===
+(Quản lý sách) as UC30
+(Quản lý danh mục) as UC31
+(Quản lý users) as UC32
+(Khóa tài khoản) as UC33
+(Quản lý vouchers) as UC34
+(Quản lý coupons) as UC35
+(Xem thống kê) as UC36
+(Cấu hình site) as UC37
+(Quản lý banner) as UC38
+
+' === OWNER (4) ===
+(Quản lý Admin) as UC40
+(Báo cáo tài chính) as UC41
+(Cài đặt hệ thống) as UC42
+(Đối tác vận chuyển) as UC43
+
+' ===== RELATIONSHIPS =====
+
+Guest --> UC01
+Guest --> UC02
+Guest --> UC03
+Guest --> UC04
+Guest --> UC05
+Guest --> UC06
+
+Customer --> UC10
+Customer --> UC11
+Customer --> UC12
+Customer --> UC13
+Customer --> UC14
+Customer --> UC15
+Customer --> UC16
+Customer --> UC17
+Customer --> UC18
+Customer --> UC19
+
+Staff --> UC20
+Staff --> UC21
+Staff --> UC22
+Staff --> UC23
+
+Admin --> UC30
+Admin --> UC31
+Admin --> UC32
+Admin --> UC33
+Admin --> UC34
+Admin --> UC35
+Admin --> UC36
+Admin --> UC37
+Admin --> UC38
+
+Owner --> UC40
+Owner --> UC41
+Owner --> UC42
+Owner --> UC43
+
+' === DEPENDENCIES ===
+UC14 ..> UC12 : <<include>>
+UC15 ..> UC14 : <<include>>
+
+@enduml

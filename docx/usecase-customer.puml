@@ -1,0 +1,49 @@
+@startuml MieowShop_UseCase_Customer
+!theme vibrant
+
+' ===== ACTORS =====
+:Khách hàng: as Customer
+
+' ===== SYSTEM =====
+rectangle "HỆ THỐNG MIEOWSHOP" {
+    
+    (Đăng ký) as UC30
+    (Đăng nhập) as UC31
+    (Quên mật khẩu) as UC32
+    
+    (Xem profile) as UC40
+    (Cập nhật thông tin) as UC41
+    (Quản lý địa chỉ) as UC44
+    
+    (Giỏ hàng) as UC50
+    (Wishlist) as UC60
+    
+    (Đặt hàng) as UC70
+    (Thanh toán) as UC75
+    
+    (Xem lịch sử đơn) as UC80
+    (Hủy đơn hàng) as UC82
+    
+    (Viết đánh giá) as UC90
+}
+
+' ===== RELATIONSHIPS =====
+Customer --> UC30
+Customer --> UC31
+Customer --> UC32
+Customer --> UC40
+Customer --> UC41
+Customer --> UC44
+Customer --> UC50
+Customer --> UC60
+Customer --> UC70
+Customer --> UC75
+Customer --> UC80
+Customer --> UC82
+Customer --> UC90
+
+' ===== DEPENDENCIES =====
+UC75 .> UC70 : include
+UC75 .> UC50 : include
+
+@enduml

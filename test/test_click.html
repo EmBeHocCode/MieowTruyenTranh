@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Wishlist Button</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            padding: 50px;
+            font-family: Arial, sans-serif;
+        }
+        .test-container {
+            max-width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .wishlist-btn {
+            position: absolute;
+            top: 50px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            pointer-events: auto;
+        }
+        .wishlist-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        .wishlist-btn i {
+            font-size: 18px;
+            color: #64748b;
+        }
+        .wishlist-btn.active {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+        }
+        .wishlist-btn.active i {
+            color: white;
+        }
+        .test-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+        .test-info {
+            padding: 20px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e0f2fe;
+            border-radius: 8px;
+            border-left: 4px solid #0ea5e9;
+        }
+        .error {
+            background: #fee2e2;
+            border-left-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Wishlist Button Click</h1>
+    
+    <p><strong>Bước test:</strong></p>
+    <ol>
+        <li>Click vào icon trái tim</li>
+        <li>Xem kết quả bên dưới</li>
+        <li>Mở Console (F12) xem có lỗi gì không</li>
+    </ol>
+    
+    <div class="test-container">
+        <button class="wishlist-btn" 
+                data-product-id="123"
+                title="Thêm vào yêu thích"
+                onclick="testWishlistClick(event, 123)">
+            <i class="far fa-heart"></i>
+        </button>
+        
+        <div class="test-image"></div>
+        
+        <div class="test-info">
+            <h3>Test Product</h3>
+            <p>Giá: 100,000đ</p>
+        </div>
+    </div>
+    
+    <div id="result" class="result">
+        Chờ click...
+    </div>
+    
+    <script>
+        // Test function
+        function testWishlistClick(event, productId) {
+            event.stopPropagation();
+            event.preventDefault();
+            
+            const btn = event.currentTarget;
+            const result = document.getElementById('result');
+            
+            console.log('✅ Click detected!');
+            console.log('Product ID:', productId);
+            console.log('Button:', btn);
+            
+            // Toggle active
+            btn.classList.toggle('active');
+            const isActive = btn.classList.contains('active');
+            
+            // Update icon
+            const icon = btn.querySelector('i');
+            if (isActive) {
+                icon.className = 'fas fa-heart';
+                result.innerHTML = '✅ <strong>SUCCESS!</strong> Button clicked và active. Product ID: ' + productId;
+                result.className = 'result';
+            } else {
+                icon.className = 'far fa-heart';
+                result.innerHTML = '✅ <strong>SUCCESS!</strong> Button clicked và inactive. Product ID: ' + productId;
+                result.className = 'result';
+            }
+        }
+        
+        // Check if this page loaded correctly
+        console.log('🚀 Test page loaded');
+        console.log('📍 Location:', window.location.href);
+        
+        // Try to detect if script.js is loaded
+        setTimeout(function() {
+            if (typeof window.toggleWishlist === 'function') {
+                console.log('✅ window.toggleWishlist function exists!');
+            } else {
+                console.log('❌ window.toggleWishlist NOT found');
+            }
+        }, 500);
+    </script>
+    
+    <hr style="margin: 40px 0;">
+    
+    <h2>🔍 Debug Info</h2>
+    <div style="background: #f3f4f6; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 14px;">
+        <p><strong>Current URL:</strong> <span id="currentUrl"></span></p>
+        <p><strong>Script.js path:</strong> <code>/MieowTruyenTranh/assets/js/script.js</code></p>
+        <p><strong>API path:</strong> <code>/MieowTruyenTranh/api/wishlist.php</code></p>
+    </div>
+    
+    <script>
+        document.getElementById('currentUrl').textContent = window.location.href;
+    </script>
+</body>
+</html>

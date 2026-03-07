@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # PHP Apache Web Server
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mieow_web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - mieow_network
+    environment:
+      - DB_HOST=db
+      - DB_NAME=shoptruyen
+      - DB_USER=root
+      - DB_PASS=root123
+
+  # MySQL Database
+  db:
+    image: mysql:8.4
+    container_name: mieow_db
+    restart: unless-stopped
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: shoptruyen
+      MYSQL_USER: mieow
+      MYSQL_PASSWORD: mieow123
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/sql/shoptruyen (2).sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - mieow_network
+
+  # phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: mieow_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root123
+    depends_on:
+      - db
+    networks:
+      - mieow_network
+
+networks:
+  mieow_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local

@@ -1,0 +1,505 @@
+/* ==========================================
+   BOOTSTRAP CUSTOMIZATION
+   Điều chỉnh Bootstrap cho theme Galaxy Purple
+   ========================================== */
+
+/* Color Variables (tương thích với theme hiện tại) */
+:root {
+    --bs-primary: #7c3aed;
+    --bs-primary-rgb: 124, 58, 237;
+    --bs-secondary: #5b21b6;
+    --bs-secondary-rgb: 91, 33, 182;
+    --bs-success: #10b981;
+    --bs-info: #3b82f6;
+    --bs-warning: #f59e0b;
+    --bs-danger: #ef4444;
+    --bs-light: #e2e8f0;
+    --bs-dark: #0f0a1f;
+    --bs-body-bg: #05020f;
+    --bs-body-color: #e2e8f0;
+    --bs-border-color: rgba(124, 58, 237, 0.3);
+    --header-height: 160px; /* Chiều cao header để tránh bị che */
+}
+
+/* Fix cho fixed header - đảm bảo nội dung không bị che */
+.main-content,
+.page-content,
+.page-wrapper,
+main {
+    margin-top: 20px !important; /* Khoảng cách vừa phải với header */
+    padding-top: 15px !important;
+}
+
+/* Đảm bảo container có padding đủ */
+.container,
+.container-fluid {
+    padding-top: 20px !important;
+    padding-bottom: 30px;
+}
+
+/* Bootstrap Buttons - Galaxy Style */
+.btn-primary {
+    background: linear-gradient(135deg, var(--bs-primary), var(--bs-secondary));
+    border: 2px solid rgba(124, 58, 237, 0.5);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.6);
+    border-color: var(--bs-primary);
+}
+
+.btn-outline-primary {
+    color: var(--bs-primary);
+    border: 2px solid var(--bs-primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--bs-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+
+/* Bootstrap Cards - Galaxy Theme */
+.card {
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.8), rgba(15, 10, 31, 0.9));
+    border: 2px solid rgba(124, 58, 237, 0.3);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    color: var(--bs-light);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--bs-primary);
+    box-shadow: 0 12px 40px rgba(124, 58, 237, 0.4);
+}
+
+.card-header {
+    background: rgba(124, 58, 237, 0.2);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+    font-weight: 600;
+}
+
+.card-footer {
+    background: rgba(91, 33, 182, 0.2);
+    border-top: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+/* Bootstrap Navbar */
+.navbar {
+    background: linear-gradient(135deg, rgba(15, 10, 31, 0.95), rgba(30, 27, 75, 0.95));
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: var(--bs-light) !important;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--bs-primary) !important;
+    transform: translateY(-2px);
+}
+
+.dropdown-menu {
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.98), rgba(91, 33, 182, 0.98));
+    border: 2px solid rgba(124, 58, 237, 0.5);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.dropdown-item {
+    color: white;
+    transition: all 0.3s;
+}
+
+.dropdown-item:hover {
+    background: rgba(124, 58, 237, 0.4);
+    color: white;
+    padding-left: 25px;
+}
+
+/* Bootstrap Forms */
+.form-control, .form-select {
+    background: rgba(30, 27, 75, 0.6);
+    border: 2px solid rgba(124, 58, 237, 0.3);
+    color: white;
+    border-radius: 10px;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(30, 27, 75, 0.8);
+    border-color: var(--bs-primary);
+    color: white;
+    box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+.form-control::placeholder {
+    color: rgba(226, 232, 240, 0.5);
+}
+
+.form-label {
+    color: var(--bs-light);
+    font-weight: 600;
+}
+
+/* Bootstrap Alerts */
+.alert {
+    border-radius: 12px;
+    border: 2px solid;
+    backdrop-filter: blur(10px);
+}
+
+.alert-primary {
+    background: rgba(124, 58, 237, 0.2);
+    border-color: var(--bs-primary);
+    color: #a78bfa;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--bs-success);
+    color: #6ee7b7;
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: var(--bs-warning);
+    color: #fbbf24;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--bs-danger);
+    color: #fca5a5;
+}
+
+/* Bootstrap Badges */
+.badge {
+    padding: 0.5em 1em;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(135deg, var(--bs-primary), var(--bs-secondary)) !important;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+}
+
+/* Bootstrap Modal */
+.modal-content {
+    background: linear-gradient(135deg, rgba(15, 10, 31, 0.98), rgba(30, 27, 75, 0.98));
+    border: 2px solid rgba(124, 58, 237, 0.5);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    color: var(--bs-light);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+/* Bootstrap Pagination */
+.pagination .page-link {
+    background: rgba(30, 27, 75, 0.6);
+    border: 2px solid rgba(124, 58, 237, 0.3);
+    color: white;
+    margin: 0 5px;
+    border-radius: 8px;
+}
+
+.pagination .page-link:hover {
+    background: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--bs-primary);
+    border-color: var(--bs-primary);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}
+
+/* Bootstrap Tables */
+.table {
+    color: var(--bs-light);
+}
+
+.table-dark {
+    background: rgba(30, 27, 75, 0.6);
+    border-color: rgba(124, 58, 237, 0.3);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(124, 58, 237, 0.1);
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(124, 58, 237, 0.2);
+}
+
+/* Bootstrap Breadcrumb */
+.breadcrumb {
+    background: rgba(30, 27, 75, 0.4);
+    border-radius: 10px;
+    padding: 12px 20px;
+}
+
+.breadcrumb-item a {
+    color: var(--bs-primary);
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: var(--bs-light);
+}
+
+/* Bootstrap Progress */
+.progress {
+    background: rgba(30, 27, 75, 0.6);
+    border-radius: 10px;
+    height: 1.5rem;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--bs-primary), var(--bs-secondary));
+}
+
+/* Bootstrap Accordion */
+.accordion-item {
+    background: rgba(30, 27, 75, 0.6);
+    border: 2px solid rgba(124, 58, 237, 0.3);
+    margin-bottom: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.accordion-button {
+    background: rgba(124, 58, 237, 0.2);
+    color: white;
+    font-weight: 600;
+}
+
+.accordion-button:not(.collapsed) {
+    background: var(--bs-primary);
+    color: white;
+}
+
+.accordion-button:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+.accordion-body {
+    color: var(--bs-light);
+}
+
+/* Bootstrap Spinner/Loading */
+.spinner-border {
+    color: var(--bs-primary);
+}
+
+/* Container Adjustments */
+.container, .container-fluid {
+    max-width: 1400px;
+}
+
+/* Responsive Utilities */
+@media (max-width: 1024px) {
+    :root {
+        --header-height: 220px;
+    }
+    
+    .main-content,
+    .page-content,
+    .page-wrapper,
+    main {
+        margin-top: 60px !important;
+        padding-top: 30px !important;
+    }
+    
+    .container,
+    .container-fluid {
+        padding-top: 50px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --header-height: 240px;
+    }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .main-content,
+    .page-content,
+    .page-wrapper,
+    main {
+        margin-top: 70px !important;
+        padding-top: 40px !important;
+    }
+    
+    .container,
+    .container-fluid {
+        padding-top: 50px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --header-height: 260px;
+    }
+    
+    .main-content,
+    .page-content,
+    .page-wrapper,
+    main {
+        margin-top: 80px !important;
+        padding-top: 40px !important;
+    }
+    
+    .container,
+    .container-fluid {
+        padding-top: 60px !important;
+    }
+}
+
+/* ==========================================
+   UTILITY CLASSES - Tránh nội dung bị che
+   ========================================== */
+
+/* Class để tránh bị che bởi fixed header */
+.pt-header {
+    padding-top: var(--header-height) !important;
+}
+
+.mt-header {
+    margin-top: var(--header-height) !important;
+}
+
+/* Class để thêm khoảng cách với header */
+.below-header {
+    margin-top: 20px;
+}
+
+/* Scroll margin cho anchor links (khi click vào link #section) */
+* {
+    scroll-margin-top: var(--header-height);
+}
+
+/* Đảm bảo sections không bị che khi scroll đến */
+section,
+.section {
+    scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+/* Page wrapper có min-height để footer luôn ở dưới */
+.page-wrapper {
+    min-height: calc(100vh - var(--header-height));
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================
+   VISUAL SPACING HELPERS
+   ========================================== */
+
+/* Thêm separator line giữa header và content để dễ nhìn */
+.page-wrapper::before,
+.main-content::before,
+main::before {
+    content: '';
+    display: block;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(124, 58, 237, 0.3) 20%, 
+        rgba(124, 58, 237, 0.6) 50%, 
+        rgba(124, 58, 237, 0.3) 80%, 
+        transparent 100%);
+    margin-bottom: 15px;
+    border-radius: 2px;
+}
+
+/* Fix đặc biệt cho profile page và các page có sidebar */
+.profile-page,
+.profile-container {
+    margin-top: 20px !important;
+    padding-top: 20px !important;
+}
+
+.content-header {
+    padding-top: 10px !important;
+}
+
+/* Helper classes để kiểm soát spacing */
+.no-top-space {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.extra-top-space {
+    margin-top: 60px !important;
+}
+
+.mega-top-space {
+    margin-top: 100px !important;
+}
+
+/* DEBUG MODE - Uncomment để thấy rõ spacing */
+/*
+body::after {
+    content: 'BODY PADDING: 200px';
+    position: fixed;
+    top: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    padding: 10px 20px;
+    z-index: 99999;
+    font-weight: bold;
+    border-radius: 5px;
+    pointer-events: none;
+}
+*/

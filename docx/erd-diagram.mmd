@@ -1,0 +1,234 @@
+```mermaid
+erDiagram
+    %% ===== CORE ENTITIES =====
+    
+    USERS {
+        int id PK "Primary Key"
+        varchar username UK "Unique"
+        varchar email UK "Unique"
+        varchar password
+        varchar full_name
+        varchar phone
+        varchar avatar
+        enum role "customer, staff, admin"
+        enum status "active, inactive, banned"
+        timestamp created_at
+    }
+    
+    ADDRESSES {
+        int id PK
+        int user_id FK
+        varchar full_name
+        varchar phone
+        text address_line
+        varchar ward
+        varchar district
+        varchar city
+        tinyint is_default
+    }
+    
+    CHUDE {
+        int MaCD PK "Category ID"
+        varchar TenChuDe "Category Name"
+        text MoTa
+        varchar Icon
+        int DisplayOrder
+    }
+    
+    SACH {
+        int MaSach PK "Book ID"
+        int MaCD FK
+        varchar TenSach "Book Title"
+        varchar TacGia "Author"
+        varchar AnhBia "Cover Image"
+        decimal GiaBan "Price"
+        int SoLuong "Stock"
+        text MoTa
+        text GioiThieu
+        tinyint IsGiamGia "On Sale"
+        int PhanTramGiam "Discount %"
+        tinyint IsMoi "New"
+        tinyint IsHot "Hot"
+        int SoLuongBan "Total Sold"
+        date NgayThem
+        timestamp NgayCapNhat
+    }
+    
+    BOOK_REVIEWS {
+        int id PK
+        int book_id FK
+        int user_id FK
+        tinyint rating "1-5"
+        varchar title
+        text comment
+        int helpful_count
+        enum status "approved, hidden"
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    %% ===== SHOPPING ENTITIES =====
+    
+    CART {
+        int id PK
+        int user_id FK
+        int product_id FK
+        int quantity
+        timestamp created_at
+    }
+    
+    WISHLIST {
+        int id PK
+        int user_id FK
+        int product_id FK
+        timestamp created_at
+    }
+    
+    %% ===== ORDER ENTITIES =====
+    
+    DONHANG {
+        int MaDonHang PK "Order ID"
+        int user_id FK
+        varchar TenNguoiNhan
+        varchar Email
+        varchar SoDienThoai
+        text DiaChi
+        text GhiChu
+        decimal TongTien "Total"
+        enum PhuongThucThanhToan "COD, online"
+        enum TrangThai "pending, confirmed, shipping, completed, cancelled"
+        timestamp NgayDat
+        timestamp NgayCapNhat
+    }
+    
+    CHITIETDONHANG {
+        int MaChiTiet PK "Detail ID"
+        int MaDonHang FK
+        int MaSach FK
+        int SoLuong "Quantity"
+        decimal DonGia "Price"
+        decimal ThanhTien "Subtotal"
+    }
+    
+    %% ===== DISCOUNT ENTITIES =====
+    
+    DISCOUNT_COUPONS {
+        int id PK
+        varchar title
+        enum coupon_type "product, shipping"
+        enum discount_type "fixed, percentage"
+        decimal discount_value
+        decimal min_order_value
+        int min_items
+        datetime start_date
+        datetime end_date
+        tinyint is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    USER_COUPONS {
+        int id PK
+        int user_id FK
+        int coupon_id FK
+        int order_id FK "nullable"
+        enum status "unused, used, expired"
+        timestamp assigned_at
+        timestamp used_at
+        decimal discount_amount
+    }
+    
+    VOUCHERS {
+        int id PK
+        varchar code UK "Unique"
+        enum discount_type "percentage, fixed"
+        decimal discount_value
+        decimal min_order_value
+        int max_uses
+        int used_count
+        datetime start_date
+        datetime end_date
+        tinyint is_active
+        timestamp created_at
+    }
+    
+    VOUCHER_USAGE {
+        int id PK
+        int voucher_id FK
+        int user_id FK
+        int order_id FK
+        decimal discount_amount
+        timestamp used_at
+    }
+    
+    %% ===== SYSTEM ENTITIES =====
+    
+    POPUP_ANNOUNCEMENTS {
+        int id PK
+        varchar title
+        text content
+        varchar image
+        datetime start_date
+        datetime end_date
+        tinyint is_active
+        timestamp created_at
+    }
+    
+    POPUP_OFFERS {
+        int id PK
+        varchar icon
+        varchar text
+        varchar highlight
+        tinyint is_special
+        tinyint is_active
+        int display_order
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    SITE_SETTINGS {
+        int id PK
+        varchar setting_key UK
+        text setting_value
+        text description
+        timestamp updated_at
+    }
+    
+    SHIPPING_PARTNERS {
+        int id PK
+        varchar partner_code UK
+        varchar partner_name
+        decimal base_fee
+        decimal free_shipping_threshold
+        varchar logo
+        tinyint is_active
+        int display_order
+    }
+    
+    %% ===== RELATIONSHIPS =====
+    
+    %% Users relationships (CASCADE)
+    USERS ||--o{ ADDRESSES : "has"
+    USERS ||--o{ BOOK_REVIEWS : "writes"
+    USERS ||--o{ CART : "owns"
+    USERS ||--o{ WISHLIST : "has"
+    USERS ||--o{ DONHANG : "places"
+    USERS ||--o{ USER_COUPONS : "owns"
+    USERS ||--o{ VOUCHER_USAGE : "uses"
+    
+    %% Products relationships
+    CHUDE ||--o{ SACH : "contains"
+    SACH ||--o{ BOOK_REVIEWS : "has"
+    SACH ||--o{ CART : "in"
+    SACH ||--o{ WISHLIST : "in"
+    SACH ||--o{ CHITIETDONHANG : "in"
+    
+    %% Orders relationships
+    DONHANG ||--|{ CHITIETDONHANG : "contains"
+    DONHANG ||--o{ USER_COUPONS : "uses"
+    DONHANG ||--o{ VOUCHER_USAGE : "uses"
+    
+    %% Coupons relationships
+    DISCOUNT_COUPONS ||--o{ USER_COUPONS : "assigned_to"
+    VOUCHERS ||--o{ VOUCHER_USAGE : "used_in"
+```

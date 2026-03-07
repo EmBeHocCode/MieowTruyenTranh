@@ -1,0 +1,105 @@
+/* ==========================================
+   FIX HEADER CHE NỘI DUNG - FINAL OVERRIDE
+   Force tất cả spacing để đảm bảo không bị che
+   ========================================== */
+
+/* Force body padding - QUAN TRỌNG NHẤT */
+body {
+    padding-top: 145px !important;
+    min-padding-top: 145px !important;
+}
+
+/* Force tất cả page wrappers */
+.page-wrapper,
+.main-content,
+.page-content,
+main,
+.profile-page,
+.profile-container,
+section {
+    margin-top: 20px !important;
+    padding-top: 15px !important;
+}
+
+/* Keep footer pinned to bottom without overlapping content */
+.page-wrapper {
+    flex: 1 0 auto;
+}
+
+.footer {
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+/* Force containers */
+.container,
+.container-fluid,
+.container-lg,
+.container-md,
+.container-sm,
+.container-xl,
+.container-xxl {
+    padding-top: 20px !important;
+}
+
+/* Đảm bảo không có element nào có margin-top: 0 */
+body > *:first-child,
+body > main:first-of-type,
+body > .page-wrapper:first-of-type {
+    margin-top: 20px !important;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+    body {
+        padding-top: 160px !important;
+    }
+    
+    .page-wrapper,
+    .main-content,
+    main {
+        margin-top: 20px !important;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    body {
+        padding-top: 180px !important;
+    }
+    
+    .page-wrapper,
+    .main-content,
+    main {
+        margin-top: 25px !important;
+    }
+}
+
+/* Responsive - Mobile nhỏ */
+@media (max-width: 480px) {
+    body {
+        padding-top: 200px !important;
+    }
+    
+    .page-wrapper,
+    .main-content,
+    main {
+        margin-top: 30px !important;
+    }
+}
+
+/* Đảm bảo header luôn ở top */
+.header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+}
+
+/* Thêm visual guide để debug */
+.page-wrapper::before,
+.main-content::before,
+main::before {
+    margin-bottom: 15px !important;
+}

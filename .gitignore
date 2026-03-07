@@ -1,0 +1,53 @@
+# ==========================
+# Sensitive / Production configs
+# ==========================
+database/config_production.php
+database/config_production1.php
+in/config_production.php
+in/config.php-backup
+
+# ==========================
+# Database dumps / exports
+# ==========================
+database_export.sql
+*.sql.gz
+*.sql.zip
+
+# ==========================
+# Backup folders
+# ==========================
+backup/
+
+# ==========================
+# Storage / uploads
+# ==========================
+storage/
+assets/music/
+assets/sound/
+
+# ==========================
+# PHP / XAMPP
+# ==========================
+cgi-bin/
+
+# ==========================
+# Log files
+# ==========================
+*.log
+*.out
+error_log
+
+# ==========================
+# OS / Editor junk
+# ==========================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ==========================
+# Node (nếu dùng)
+# ==========================
+node_modules/
+npm-debug.log

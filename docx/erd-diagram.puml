@@ -1,0 +1,168 @@
+@startuml MieowShop_ERD
+!theme vibrant
+skinparam linetype ortho
+hide circle
+
+' ===== CORE ENTITIES =====
+
+entity "USERS\n(Người dùng)" as users {
+  * id : INT <<PK>>
+  --
+  * username : VARCHAR(50) <<UK>>
+  * email : VARCHAR(100) <<UK>>
+  password : VARCHAR(255)
+  full_name : VARCHAR(100)
+  phone : VARCHAR(20)
+  avatar : VARCHAR(255)
+  role : ENUM
+  status : ENUM
+  created_at : TIMESTAMP
+}
+
+entity "ADDRESSES" as addresses {
+  * id : INT <<PK>>
+  --
+  # user_id : INT <<FK>>
+  full_name : VARCHAR(100)
+  phone : VARCHAR(20)
+  address_line : TEXT
+  ward : VARCHAR(100)
+  district : VARCHAR(100)
+  city : VARCHAR(100)
+  is_default : TINYINT
+}
+
+entity "CHUDE\n(Danh mục)" as chude {
+  * MaCD : INT <<PK>>
+  --
+  TenChuDe : VARCHAR(100)
+  MoTa : TEXT
+  Icon : VARCHAR(100)
+  DisplayOrder : INT
+}
+
+entity "SACH\n(Sách)" as sach {
+  * MaSach : INT <<PK>>
+  --
+  # MaCD : INT <<FK>>
+  TenSach : VARCHAR(255)
+  TacGia : VARCHAR(100)
+  AnhBia : VARCHAR(255)
+  GiaBan : DECIMAL(10,2)
+  SoLuong : INT
+  IsGiamGia : TINYINT
+  PhanTramGiam : INT
+  IsMoi : TINYINT
+  IsHot : TINYINT
+  SoLuongBan : INT
+}
+
+entity "BOOK_REVIEWS" as book_reviews {
+  * id : INT <<PK>>
+  --
+  # book_id : INT <<FK>>
+  # user_id : INT <<FK>>
+  rating : TINYINT
+  title : VARCHAR(150)
+  comment : TEXT
+  helpful_count : INT
+  status : ENUM
+}
+
+entity "CART" as cart {
+  * id : INT <<PK>>
+  --
+  # user_id : INT <<FK>>
+  # product_id : INT <<FK>>
+  quantity : INT
+}
+
+entity "WISHLIST" as wishlist {
+  * id : INT <<PK>>
+  --
+  # user_id : INT <<FK>>
+  # product_id : INT <<FK>>
+}
+
+entity "DONHANG\n(Đơn hàng)" as donhang {
+  * MaDonHang : INT <<PK>>
+  --
+  # user_id : INT <<FK>>
+  TenNguoiNhan : VARCHAR(100)
+  Email : VARCHAR(100)
+  SoDienThoai : VARCHAR(20)
+  DiaChi : TEXT
+  TongTien : DECIMAL(10,2)
+  PhuongThucThanhToan : ENUM
+  TrangThai : ENUM
+}
+
+entity "CHITIETDONHANG" as chitietdonhang {
+  * MaChiTiet : INT <<PK>>
+  --
+  # MaDonHang : INT <<FK>>
+  # MaSach : INT <<FK>>
+  SoLuong : INT
+  DonGia : DECIMAL(10,2)
+  ThanhTien : DECIMAL(10,2)
+}
+
+entity "DISCOUNT_COUPONS" as discount_coupons {
+  * id : INT <<PK>>
+  --
+  title : VARCHAR(255)
+  coupon_type : ENUM
+  discount_type : ENUM
+  discount_value : DECIMAL(10,2)
+  min_order_value : DECIMAL(10,2)
+}
+
+entity "USER_COUPONS" as user_coupons {
+  * id : INT <<PK>>
+  --
+  # user_id : INT <<FK>>
+  # coupon_id : INT <<FK>>
+  # order_id : INT <<FK>>
+  status : ENUM
+}
+
+entity "VOUCHERS" as vouchers {
+  * id : INT <<PK>>
+  --
+  code : VARCHAR(50) <<UK>>
+  discount_type : ENUM
+  discount_value : DECIMAL(10,2)
+}
+
+entity "VOUCHER_USAGE" as voucher_usage {
+  * id : INT <<PK>>
+  --
+  # voucher_id : INT <<FK>>
+  # user_id : INT <<FK>>
+  # order_id : INT <<FK>>
+}
+
+' ===== RELATIONSHIPS =====
+
+users ||--o{ addresses
+users ||--o{ book_reviews
+users ||--o{ cart
+users ||--o{ wishlist
+users ||--o{ donhang
+users ||--o{ user_coupons
+users ||--o{ voucher_usage
+
+chude ||--o{ sach
+sach ||--o{ book_reviews
+sach ||--o{ cart
+sach ||--o{ wishlist
+sach ||--o{ chitietdonhang
+
+donhang ||--|{ chitietdonhang
+donhang ||--o{ user_coupons
+donhang ||--o{ voucher_usage
+
+discount_coupons ||--o{ user_coupons
+vouchers ||--o{ voucher_usage
+
+@enduml

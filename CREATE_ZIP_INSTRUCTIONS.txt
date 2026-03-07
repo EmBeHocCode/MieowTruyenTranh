@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════
+  HƯỚNG DẪN TẠO FILE ZIP ĐỂ UPLOAD
+═══════════════════════════════════════════════════════
+
+BƯỚC 1: Chọn các folder/file cần nén
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Vào folder: C:\xampp\htdocs\MieowTruyenTranh\
+
+Chọn TẤT CẢ các folder và file sau (giữ Ctrl để chọn nhiều):
+
+✅ FOLDERS:
+   - admin
+   - api
+   - assets
+   - auth
+   - database
+   - errors
+   - in
+   - pages
+   - PHPMailer
+   - staff
+   - storage
+
+✅ FILES QUAN TRỌNG:
+   - index.php
+   - clear_cart.php
+   - .htaccess (nếu có)
+
+❌ KHÔNG CHỌN:
+   - docx
+   - backup
+   - docker
+   - test
+   - *.md files
+   - docker-compose.yml
+   - Dockerfile
+
+───────────────────────────────────────────────────────
+
+BƯỚC 2: Tạo file ZIP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Sau khi chọn xong → Click chuột PHẢI
+2. Chọn "Send to" → "Compressed (zipped) folder"
+   (Hoặc: "7-Zip" → "Add to archive...")
+3. Đặt tên: mieowshop.zip
+4. Chờ nén xong
+
+───────────────────────────────────────────────────────
+
+BƯỚC 3: Upload lên hosting
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vào File Manager trên 123Host
+2. Vào folder: public_html
+3. Click nút "Upload"
+4. Chọn file mieowshop.zip
+5. Chờ upload xong (có thể mất 5-10 phút)
+
+───────────────────────────────────────────────────────
+
+BƯỚC 4: Giải nén trên server
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Trong File Manager, tìm file mieowshop.zip
+2. Click chuột phải vào file
+3. Chọn "Extract" hoặc "Unzip"
+4. Chọn extract vào: public_html
+5. Chờ giải nén xong
+6. Xóa file mieowshop.zip
+
+═══════════════════════════════════════════════════════

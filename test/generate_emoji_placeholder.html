@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo Emoji Placeholder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+        }
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .emoji-item {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .emoji-icon {
+            font-size: 64px;
+            margin-bottom: 10px;
+        }
+        canvas {
+            border: 2px solid #7c3aed;
+            border-radius: 8px;
+            margin: 10px auto;
+            display: block;
+        }
+        .download-btn {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .download-btn:hover {
+            background: #6d28d9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tạo Emoji Placeholder (GIF)</h1>
+    <p>Các emoji này chỉ là placeholder. Bạn nên thay bằng emoji Discord thật (.gif)</p>
+    
+    <div class="emoji-grid">
+        <div class="emoji-item">
+            <div class="emoji-icon">👍</div>
+            <canvas id="thumbsup" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('thumbsup')">Download thumbsup.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">❤️</div>
+            <canvas id="heart" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('heart')">Download heart.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">😂</div>
+            <canvas id="laugh" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('laugh')">Download laugh.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">😮</div>
+            <canvas id="wow" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('wow')">Download wow.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">😢</div>
+            <canvas id="sad" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('sad')">Download sad.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">😠</div>
+            <canvas id="angry" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('angry')">Download angry.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">🔥</div>
+            <canvas id="fire" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('fire')">Download fire.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">⭐</div>
+            <canvas id="star" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('star')">Download star.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">🤔</div>
+            <canvas id="thinking" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('thinking')">Download thinking.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">👏</div>
+            <canvas id="clap" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('clap')">Download clap.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">🎉</div>
+            <canvas id="party" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('party')">Download party.gif</button>
+        </div>
+        
+        <div class="emoji-item">
+            <div class="emoji-icon">😎</div>
+            <canvas id="cool" width="64" height="64"></canvas>
+            <button class="download-btn" onclick="downloadCanvas('cool')">Download cool.gif</button>
+        </div>
+    </div>
+
+    <script>
+        const emojis = [
+            { id: 'thumbsup', emoji: '👍' },
+            { id: 'heart', emoji: '❤️' },
+            { id: 'laugh', emoji: '😂' },
+            { id: 'wow', emoji: '😮' },
+            { id: 'sad', emoji: '😢' },
+            { id: 'angry', emoji: '😠' },
+            { id: 'fire', emoji: '🔥' },
+            { id: 'star', emoji: '⭐' },
+            { id: 'thinking', emoji: '🤔' },
+            { id: 'clap', emoji: '👏' },
+            { id: 'party', emoji: '🎉' },
+            { id: 'cool', emoji: '😎' }
+        ];
+
+        function drawEmoji(canvasId, emoji) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#7c3aed';
+            ctx.fillRect(0, 0, 64, 64);
+            
+            // Emoji
+            ctx.font = '40px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(emoji, 32, 32);
+        }
+
+        function downloadCanvas(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = canvasId + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            alert('Downloaded ' + canvasId + '.png\nĐổi tên file thành .gif và copy vào thư mục assets/emoji/emoji_discord/');
+        }
+
+        // Draw all emojis on load
+        emojis.forEach(item => {
+            drawEmoji(item.id, item.emoji);
+        });
+    </script>
+</body>
+</html>
