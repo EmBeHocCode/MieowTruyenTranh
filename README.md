@@ -1,507 +1,416 @@
-# MieowTruyenTranh
+<div align="center">
 
-MieowTruyenTranh la mot ung dung web PHP thuần cho cua hang truyen tranh, ket hop catalog san pham, gio hang, dat hang, quan ly tai khoan, wishlist, danh gia, voucher/coupon, dashboard admin/staff va mot so tinh nang van hanh nhu maintenance mode, popup thong bao, slider trang chu, VietQR va webhook SePay.
+# 🐱 MieowTruyenTranh
 
-README nay chi mo ta codebase `MieowTruyenTranh` hien dang o thu muc goc. Cac ma nguon tach rieng khac khong nam trong pham vi tai lieu nay.
+**Ứng dụng web thương mại điện tử chuyên biệt cho cửa hàng truyện tranh**
 
-## 1. Tong quan nhanh
+[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4?style=flat&logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?style=flat&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-- Entry point chinh: `index.php`
-- Kieu ung dung: PHP + MySQL + session + render server-side, co them mot so API JSON nho cho AJAX
-- Giao dien: HTML/CSS/JS thuan, Bootstrap tuy bien, Font Awesome, Chart.js
-- DB chinh: MySQL/MariaDB
-- Thu muc van hanh quan trong:
-  - `in/`: config, layout, helper, component
-  - `pages/`: cac trang front-end
-  - `api/`: endpoint AJAX/JSON
-  - `admin/`: khu quan tri
-  - `staff/`: khu nhan vien xu ly don
-  - `database/`: config DB, dump SQL, tai lieu schema
-  - `assets/`: CSS, JS, anh sach, avatar, emoji, music, sound
-  - `storage/`: session va log loi
+</div>
 
-## 2. Tinh nang chinh
+---
 
-### Khach truy cap / mua hang
+**MieowTruyenTranh** là ứng dụng web PHP thuần (server-side render) dành cho cửa hàng truyện tranh trực tuyến. Hệ thống tích hợp đầy đủ: catalogue sản phẩm, giỏ hàng, đặt hàng, quản lý tài khoản người dùng, wishlist, đánh giá & phản ứng emoji, hệ thống voucher/coupon đa cấp, dashboard admin/staff, thanh toán VietQR + webhook SePay, cùng các tính năng vận hành như maintenance mode, popup thông báo, slider trang chủ và quản lý nhạc nền.
 
-- Xem trang chu voi:
-  - popup thong bao va popup uu dai lay tu DB
-  - hero slider lay tu bang `slider`
-  - menu danh muc lay tu bang `chude`
-  - bo loc `trending`, `new`, `featured`, `sale`
-  - tim kiem theo `q`
-- Xem danh sach san pham, chi tiet san pham, san pham lien quan
-- Them vao gio hang bang session
-- Mua hang va checkout
-- Ap dung voucher don hang (`vouchers`)
-- Ap dung coupon ca nhan cho sach / phi ship (`discount_coupons`, `user_coupons`)
-- Theo doi don hang da dat
-- Thanh toan COD hoac chuyen khoan qua VietQR
-- Xac nhan don online qua webhook SePay
-- Wishlist:
-  - guest: luu trong session
-  - user dang nhap: luu DB bang `wishlist`
+---
 
-### Tai khoan nguoi dung
+## 📋 Mục lục
 
-- Dang ky, dang nhap, logout, quen mat khau, reset mat khau
-- Remember me bang cookie
-- Ho so tai khoan:
-  - cap nhat thong tin
-  - doi mat khau
-  - upload avatar
-  - quan ly dia chi giao hang
-  - xem thong ke don hang
-  - xem coupon da duoc cap
-- Email:
-  - email chao mung
-  - email reset mat khau
-  - email xac nhan don hang
-  - email cap nhat trang thai don hang
+- [✨ Tính năng nổi bật](#-tính-năng-nổi-bật)
+- [🛠 Stack kỹ thuật](#-stack-kỹ-thuật)
+- [📁 Cấu trúc thư mục](#-cấu-trúc-thư-mục)
+- [🚀 Cài đặt (XAMPP / localhost)](#-cài-đặt-xampp--localhost)
+- [🐳 Chạy bằng Docker](#-chạy-bằng-docker)
+- [⚙️ Cấu hình quan trọng](#️-cấu-hình-quan-trọng)
+- [🗄 Cơ sở dữ liệu](#-cơ-sở-dữ-liệu)
+- [🔌 API & Route chính](#-api--route-chính)
+- [💳 Luồng thanh toán](#-luồng-thanh-toán)
+- [👤 Phân quyền người dùng](#-phân-quyền-người-dùng)
+- [📝 Ghi chú & hạn chế](#-ghi-chú--hạn-chế)
+- [🔧 Lệnh hữu ích](#-lệnh-hữu-ích)
 
-### Danh gia va tuong tac
+---
 
-- Danh gia sach theo sao + noi dung
-- Loc/sap xep review theo rating, moi nhat, huu ich
-- Vote huu ich cho review
-- Emoji reaction cho review sach qua `review_reactions`
-- Danh gia shop rieng (`shop_reviews`)
-- Xoa review voi phan quyen phu hop:
-  - admin/staff: xoa duoc tat ca
-  - customer: chi xoa review cua chinh minh
+## ✨ Tính năng nổi bật
 
-### Admin
+### 🛒 Mua sắm
 
-- Dashboard thong ke:
-  - tong sach, tong don, tong user, doanh thu
-  - don hom nay, don cho xu ly
-  - ton kho thap, het hang
-  - top san pham ban chay
-  - bieu do doanh thu va trang thai don
-- Quan ly sach
-- Quan ly nguoi dung
-- Quan ly don hang
-- Quan ly voucher don hang
-- Quan ly phiếu giam gia ca nhan
-- Quan ly email gui cho khach
-- Quan ly doi tac van chuyen
-- Quan ly nhac / playlist upload vao `assets/music`
-- Quan ly setting website
-- Quan ly coupon chao mung thanh vien moi
+| Tính năng | Mô tả |
+|-----------|-------|
+| Trang chủ động | Hero slider, popup thông báo/ưu đãi từ DB, bộ lọc trending/new/featured/sale |
+| Catalogue sản phẩm | Danh sách sách theo danh mục (`chude`), tìm kiếm toàn văn |
+| Chi tiết sản phẩm | Ảnh bìa, thông tin đầy đủ, sản phẩm liên quan, tab đánh giá |
+| Giỏ hàng | Lưu theo session (cả khách lẫn user đã đăng nhập) |
+| Checkout | Tính tạm tính → phí ship → voucher → coupon sách → coupon ship |
+| Wishlist | Guest: session · User: lưu DB bảng `wishlist` |
+| Theo dõi đơn | Xem trạng thái, chi tiết từng sản phẩm trong đơn |
 
-### Staff
+### 💰 Thanh toán & Coupon
 
-- Dashboard gon cho xu ly van hanh don hang
-- Danh sach don + cap nhat trang thai
-- Gui email ho tro khach
+- **COD** – thanh toán khi nhận hàng
+- **Chuyển khoản VietQR** – sinh mã QR động theo từng đơn hàng
+- **Webhook SePay** – tự động xác nhận đơn sau khi nhận thanh toán
+- **Voucher đơn hàng** – mã giảm giá dùng 1 lần, có ngưỡng đơn tối thiểu
+- **Coupon cá nhân** – phiếu giảm giá gán cho từng user (sách hoặc phí ship)
+- **Coupon chào mừng** – tự động cấp coupon khi user đăng ký mới
 
-## 3. Kien truc thu muc
+### 👥 Tài khoản người dùng
 
-```text
-MieowTruyenTranh/
-|-- index.php
-|-- admin/
-|-- api/
-|-- assets/
-|   |-- css/
-|   |-- images/
-|   |-- js/
-|   |-- music/
-|   `-- sound/
-|-- auth/
-|-- database/
-|   |-- config.php
-|   |-- README.md
-|   `-- sql/
-|-- docx/
-|-- errors/
-|-- in/
-|   |-- components/
-|   |-- models/
-|   |-- config.php
-|   |-- cart_functions.php
-|   |-- coupon_functions.php
-|   |-- email_functions.php
-|   |-- header.php
-|   `-- music_helpers.php
-|-- pages/
-|   |-- info/
-|   |-- shop/
-|   `-- user/
-|-- staff/
-|-- storage/
-|   `-- sessions/
-|-- test/
-|-- Dockerfile
-|-- docker-compose.yml
-|-- emergency_off.php
-`-- INSTALL_EMOJI_REACTIONS.sql
+- Đăng ký / Đăng nhập / Quên mật khẩu / Reset mật khẩu
+- Remember me qua cookie
+- Cập nhật hồ sơ, đổi mật khẩu, upload avatar
+- Quản lý nhiều địa chỉ giao hàng
+- Xem lịch sử đơn hàng, thống kê cá nhân
+- Xem coupon đã được cấp
+
+### ⭐ Đánh giá & Tương tác
+
+- Đánh giá sách theo sao + nội dung văn bản
+- Lọc/sắp xếp review: theo rating, mới nhất, hữu ích nhất
+- Vote "hữu ích" cho review
+- **Emoji reaction** trên từng review (❤️ 😂 😮 😢 👍 ...)
+- Đánh giá shop riêng biệt
+- Phân quyền xóa: admin/staff xóa tất cả · customer chỉ xóa của mình
+
+### 🔑 Admin Dashboard
+
+- Tổng quan: doanh thu, đơn hàng, người dùng, tồn kho thấp/hết hàng
+- Biểu đồ doanh thu & trạng thái đơn (Chart.js)
+- Top sản phẩm bán chạy
+- **Quản lý sách**: thêm/sửa/xóa, upload ảnh bìa, quản lý tồn kho
+- **Quản lý người dùng**: xem, sửa, khóa tài khoản
+- **Quản lý đơn hàng**: cập nhật trạng thái, in hóa đơn
+- **Quản lý voucher** và **phiếu giảm giá cá nhân**
+- **Quản lý email**: soạn & gửi email hàng loạt cho khách hàng
+- **Quản lý đối tác vận chuyển**
+- **Quản lý nhạc/playlist** upload vào `assets/music/`
+- **Cài đặt website**: tên, logo, maintenance mode, v.v.
+- **Cài đặt coupon chào mừng** thành viên mới
+
+### 🧑‍💼 Staff Dashboard
+
+- Giao diện gọn cho nhân viên vận hành
+- Danh sách đơn hàng + cập nhật trạng thái nhanh
+- Gửi email hỗ trợ khách
+
+---
+
+## 🛠 Stack kỹ thuật
+
+```
+Backend     : PHP 7.4+ (server-side render, không dùng framework)
+Database    : MySQL / MariaDB (PDO)
+Session     : File-based (lưu tại storage/sessions/)
+Email       : PHPMailer (SMTP)
+Frontend    : HTML5 · CSS3 · Bootstrap 5 tùy biến · Vanilla JS
+Charts      : Chart.js
+Icons       : Font Awesome 6
+Payment     : VietQR Image API + SePay Webhook
+Container   : Docker + docker-compose
+Web server  : Apache (.htaccess: gzip, cache, UTF-8, custom errors)
 ```
 
-## 4. Stack ky thuat
+---
 
-- PHP server-side render
-- PDO MySQL
-- Session file-based (`storage/sessions`)
-- PHPMailer (`PHPMailer/`)
-- Chart.js cho dashboard
-- VietQR image API de tao QR chuyen khoan
-- Apache `.htaccess`:
-  - gzip
-  - browser caching
-  - custom error pages
-- Dockerfile + `docker-compose.yml` co san, nhung can luu y cau hinh DB hien tai van dang doc truc tiep tu `database/config.php`
+## 📁 Cấu trúc thư mục
 
-## 5. Cac route/chuc nang quan trong
+```
+MieowTruyenTranh/
+├── index.php                   # Entry point chính
+├── .htaccess                   # Cấu hình Apache
+├── Dockerfile / docker-compose.yml
+├── emergency_off.php           # Tắt maintenance mode khẩn cấp
+├── INSTALL_EMOJI_REACTIONS.sql
+│
+├── admin/                      # Khu quản trị (Admin)
+│   ├── index.php               # Dashboard admin
+│   ├── books.php / book-edit.php
+│   ├── users.php / user-edit.php
+│   ├── orders.php / print_invoice.php
+│   ├── vouchers.php / discount_coupons.php
+│   ├── music_manager.php
+│   ├── settings.php
+│   ├── shipping_partners.php
+│   ├── welcome_coupon_settings.php
+│   └── send_email.php / process_send_email.php
+│
+├── api/                        # API JSON cho AJAX front-end
+│   ├── cart.php / wishlist.php / voucher.php
+│   ├── addresses.php / update_profile.php / get_orders.php
+│   ├── review_reactions.php / delete_book_review.php
+│   ├── sepay_webhook.php       # Xử lý callback thanh toán
+│   └── upload_music.php / delete_music.php / create_playlist.php
+│
+├── assets/
+│   ├── css/                    # Stylesheet tùy biến
+│   ├── js/                     # JavaScript front-end
+│   └── images/                 # Ảnh tĩnh, avatar, ảnh bìa sách
+│
+├── auth/                       # Xác thực người dùng
+│   ├── login.php / process_login.php
+│   ├── register.php / process_register.php
+│   ├── forgot_password.php / process_forgot_password.php
+│   └── reset_password.php
+│
+├── database/
+│   ├── config.php              # Class Database + kết nối PDO
+│   ├── sql/                    # Dump SQL khởi tạo
+│   └── README.md
+│
+├── in/                         # Core: config, layout, helper, model
+│   ├── config.php              # SITE_URL, SITE_NAME, session, helper
+│   ├── header.php / footer.php / head.php
+│   ├── cart_functions.php / coupon_functions.php / email_functions.php
+│   ├── components/             # Component tái sử dụng
+│   └── models/                 # Model (Book, Order, User, ...)
+│
+├── pages/
+│   ├── shop/                   # products.php · product-detail.php · cart.php · checkout.php
+│   ├── user/                   # profile.php · order_detail.php · wishlist.php
+│   └── info/                   # shop-review.php · contact.php · terms.php · privacy.php
+│
+├── staff/                      # Khu nhân viên
+│   ├── index.php / orders.php / send_email.php
+│
+├── errors/                     # Trang lỗi tùy biến (403/404/500/502/503)
+│
+└── storage/
+    └── sessions/               # Lưu session file-based
+```
 
-### Front-end
+---
 
-- `/` -> trang chu, bo loc, slider, popup
-- `/pages/shop/products.php` -> danh sach san pham
-- `/pages/shop/product-detail.php?id=...` -> chi tiet san pham
-- `/pages/shop/cart.php` -> gio hang
-- `/pages/shop/checkout.php` -> checkout
-- `/pages/shop/process_checkout.php` -> tao don
-- `/pages/user/profile.php` -> trang tai khoan
-- `/pages/user/order_detail.php?id=...` -> chi tiet don
-- `/pages/user/wishlist.php` -> danh sach yeu thich
-- `/pages/info/shop-review.php` -> danh gia shop
-- `/pages/info/contact.php` -> lien he
-- `/pages/info/terms.php` va `/pages/info/privacy.php` -> dieu khoan/chinh sach
+## 🚀 Cài đặt (XAMPP / localhost)
 
-### Auth
+### Yêu cầu
 
-- `/auth/process_login.php`
-- `/auth/process_register.php`
-- `/auth/process_forgot_password.php`
-- `/auth/reset_password.php`
+- **PHP** 7.4+ với extension: `pdo_mysql`, `mbstring`, `fileinfo`, `gd`
+- **MySQL** / MariaDB 5.7+
+- **Apache** (XAMPP khuyến nghị)
 
-### API/AJAX
+### Các bước
 
-- `/api/cart.php`
-- `/api/wishlist.php`
-- `/api/voucher.php`
-- `/api/addresses.php`
-- `/api/update_profile.php`
-- `/api/get_orders.php`
-- `/api/review_reactions.php`
-- `/api/delete_book_review.php`
-- `/api/sepay_webhook.php`
-- `/api/create_playlist.php`
-- `/api/upload_music.php`
-- `/api/get_music_files.php`
-- `/api/delete_music.php`
-- `/api/delete_playlist.php`
+**1. Đặt source vào thư mục web:**
+```
+C:\xampp\htdocs\MieowTruyenTranh\
+```
 
-### Backoffice
+**2. Tạo database:**
+```sql
+CREATE DATABASE shoptruyen CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-- `/admin/`
-- `/admin/books.php`
-- `/admin/users.php`
-- `/admin/orders.php`
-- `/admin/vouchers.php`
-- `/admin/discount_coupons.php`
-- `/admin/shipping_partners.php`
-- `/admin/welcome_coupon_settings.php`
-- `/admin/music_manager.php`
-- `/admin/settings.php`
-- `/staff/`
-- `/staff/orders.php`
-- `/staff/send_email.php`
+**3. Import dump chính:**
+```bash
+mysql -u root -p shoptruyen < database/sql/shoptruyen_with_fk.sql
+```
 
-## 6. Co so du lieu
+**4. Import bảng emoji reaction:**
+```bash
+mysql -u root -p shoptruyen < INSTALL_EMOJI_REACTIONS.sql
+```
 
-### Dump chinh
+**5. Cấu hình kết nối DB** – chỉnh `database/config.php`:
+```php
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'shoptruyen');
+```
 
-File nen dung de khoi tao nhanh:
+**6. Cấu hình URL** – chỉnh `in/config.php`:
+```php
+define('SITE_URL', '/MieowTruyenTranh/');
+```
 
-- `database/sql/shoptruyen_with_fk.sql`
+**7. Cấp quyền ghi:**
+```
+storage/
+storage/sessions/
+assets/images/avatars/
+assets/music/
+```
 
-Theo `database/README.md`, dump nay bao gom cac bang nghiep vu chinh:
+**8. Truy cập:**
+```
+http://localhost/MieowTruyenTranh/
+```
 
-- `users`
-- `sach`
-- `chude`
-- `donhang`
-- `chitietdonhang`
-- `wishlist`
-- `cart`
-- `addresses`
-- `book_reviews`
-- `shop_reviews`
-- `vouchers`
-- `voucher_usage`
-- `discount_coupons`
-- `user_coupons`
-- `site_settings`
-- `shipping_partners`
-- `slider`
-- `popup_announcements`
-- `popup_offers`
+---
 
-### SQL bo sung can de y
-
-Code hien tai con goi toi mot so bang/phu tro ngoai dump chinh:
-
-- `review_reactions`
-  - duoc dung boi `api/review_reactions.php`
-  - tao bang bang file `INSTALL_EMOJI_REACTIONS.sql`
-- `coupon_newauto`
-  - duoc dung boi `admin/welcome_coupon_settings.php` va `in/coupon_functions.php`
-  - khong thay script tao bang ro rang trong dump chinh
-  - neu muon dung coupon chao mung tu dong, ban can tao bang nay voi it nhat cac cot:
-    - `is_enabled`
-    - `coupon_type`
-    - `discount_type`
-    - `discount_value`
-    - `min_order_value`
-    - `validity_days`
-    - `updated_at`
-
-### Thu muc tai lieu DB
-
-Xem them trong:
-
-- `database/README.md`
-- `docx/DATABASE_SCHEMA.md`
-- `docx/MIGRATION_COMPLETE.md`
-- `docx/OPTIMIZATION_GUIDE.md`
-
-## 7. Cai dat tren localhost voi XAMPP
-
-### Yeu cau toi thieu
-
-- Apache
-- PHP co cac extension:
-  - `pdo_mysql`
-  - `mbstring`
-  - `fileinfo`
-  - `gd`
-- MySQL/MariaDB
-
-### Cac buoc
-
-1. Dat source vao:
-
-   ```text
-   C:\xampp\htdocs\MieowTruyenTranh
-   ```
-
-2. Tao database moi, vi du:
-
-   ```sql
-   CREATE DATABASE shoptruyen CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
-
-3. Import dump:
-
-   ```bash
-   mysql -u root -p shoptruyen < database/sql/shoptruyen_with_fk.sql
-   ```
-
-4. Chay SQL bo sung cho reaction:
-
-   ```bash
-   mysql -u root -p shoptruyen < INSTALL_EMOJI_REACTIONS.sql
-   ```
-
-5. Chinh sua `database/config.php` de trung voi DB local cua ban.
-
-6. Chinh `SITE_URL` trong `in/config.php`.
-
-   Goi y:
-
-   ```php
-   define('SITE_URL', '/MieowTruyenTranh/');
-   ```
-
-7. Dam bao co the ghi vao:
-
-   - `storage/`
-   - `storage/sessions/`
-   - `assets/images/avatars/`
-   - `assets/music/`
-
-8. Truy cap:
-
-   ```text
-   http://localhost/MieowTruyenTranh/
-   ```
-
-## 8. Chay bang Docker
-
-Du an co `Dockerfile` va `docker-compose.yml`, tuy nhien hien trang co mot diem quan trong:
-
-- `docker-compose.yml` truyen bien moi truong DB
-- nhung `database/config.php` dang hard-code host/user/pass/db
-- vi vay app se khong tu dong doc bien moi truong khi dung Docker
-
-Neu ban muon chay Docker ngay, can sua `database/config.php` de khop voi:
-
-- host: `db`
-- database: `shoptruyen`
-- user/password theo `docker-compose.yml`
-
-Sau do:
+## 🐳 Chạy bằng Docker
 
 ```bash
 docker compose up --build
 ```
 
-Port mac dinh:
+| Dịch vụ | URL |
+|---------|-----|
+| Ứng dụng | http://localhost:8080 |
+| phpMyAdmin | http://localhost:8081 |
+| MySQL (port ngoài) | localhost:3307 |
 
-- app: `http://localhost:8080`
-- phpMyAdmin: `http://localhost:8081`
-- MySQL host port: `3307`
-
-## 9. Cau hinh quan trong
-
-### `in/config.php`
-
-Noi chua:
-
-- `SITE_NAME`
-- `SITE_URL`
-- `ASSET_VERSION`
-- timezone
-- session path
-- maintenance mode
-- helper chung
-- VietQR helper
-- tai `site_settings` cache vao session
-
-### `database/config.php`
-
-Noi chua:
-
-- thong tin ket noi DB
-- class `Database`
-
-### `.htaccess`
-
-Da cau hinh:
-
-- gzip
-- cache static asset
-- UTF-8
-- custom error pages trong `errors/`
-
-## 10. Doi tuong van hanh va quy trinh nghiep vu
-
-### Dat hang
-
-1. User them san pham vao gio
-2. Checkout tinh:
-   - tam tinh
-   - phi ship
-   - voucher
-   - coupon sach
-   - coupon ship
-3. `pages/shop/process_checkout.php`:
-   - tao `donhang`
-   - tao `chitietdonhang`
-   - tru ton kho
-   - tang `SoLuongBan`
-   - cap nhat usage voucher/coupon
-   - gui email xac nhan
-
-### Thanh toan online
-
-1. User chon `online`
-2. He thong hien thong tin VietQR
-3. Trang chi tiet don sinh transfer code bang `buildTransferCode()`
-4. `api/sepay_webhook.php` doc payload thanh toan
-5. Neu hop le:
-   - xac dinh `order_id`
-   - doi trang thai don tu `pending` -> `confirmed`
-
-### Coupon chao mung
-
-1. User dang ky tai `auth/process_register.php`
-2. He thong doc cau hinh tu `coupon_newauto`
-3. Neu bat:
-   - tao coupon ca nhan hoa
-   - gan vao `user_coupons`
-4. Front-end hien thong bao ma vua duoc tang
-
-## 11. Thu muc tai lieu/ho tro dang co
-
-- `CHANGELOG.md`: ghi chu cac lan cap nhat va luu y deploy
-- `HUONG_DAN_DEPLOY_123HOST.md`: huong dan deploy shared hosting
-- `WELCOME_COUPON_README.md`: tai lieu rieng cho he thong coupon chao mung
-- `docx/`: tai lieu phan tich, schema, ERD, huong dan designer
-- `test/`: cac file HTML/PHP test thu cong
-- `backup/`: noi chua file luu/phuc hoi bo sung
-
-## 12. Ghi chu hien trang / han che da quan sat
-
-README nay duoc viet dua tren code hien co, nen can luu y mot so diem sau:
-
-- `database/config.php` dang hard-code thong tin ket noi, chua ho tro `.env`
-- `docker-compose.yml` co san nhung app chua tu dong doc bien moi truong DB
-- `pages/user/order_detail.php` dang goi `api/cancel_order.php`, nhung file nay hien khong co trong thu muc `api/`
-- `review_reactions` duoc su dung trong code nhung khong nam trong dump chinh, can import rieng bang `INSTALL_EMOJI_REACTIONS.sql`
-- `coupon_newauto` duoc su dung cho welcome coupon nhung khong thay script tao bang day du trong repo
-- Trong code co mot so file backup / `.php-backup` / noi dung bi loi encoding, day la dau hieu cua qua trinh chinh sua tren hosting thuc te
-- Email SMTP, thong tin ngan hang va mot so gia tri production dang duoc dat truc tiep trong code, nen tach ra config rieng neu muon mo rong hoac open-source
-
-## 13. Goi y neu tiep tuc phat trien
-
-- Tach config production/local sang `.env`
-- Dong bo schema DB voi code bang migration ro rang
-- Bo sung test cho checkout, voucher, webhook
-- Tao endpoint huy don neu can duy tri nut "Huy don hang" tren trang chi tiet don
-- Tach JS/CSS inline ra file rieng de de bao tri
-- Chuan hoa encoding UTF-8 cho cac file dang bi loi dau tieng Viet
-
-## 14. Lenh thao tac huu ich
-
-### Backup database
-
-```bash
-mysqldump -u root -p shoptruyen > backup.sql
-```
-
-### Import dump chinh
-
-```bash
-mysql -u root -p shoptruyen < database/sql/shoptruyen_with_fk.sql
-```
-
-### Import reactions
-
-```bash
-mysql -u root -p shoptruyen < INSTALL_EMOJI_REACTIONS.sql
-```
-
-### Tat maintenance mode khan cap
-
-Truy cap:
-
-```text
-/emergency_off.php
-```
-
-File nay se cap nhat truc tiep `site_settings.maintenance_mode = 0`.
-
-## 15. File nen doc dau tien neu onboarding
-
-- `index.php`
-- `in/config.php`
-- `in/header.php`
-- `in/models/Book.php`
-- `pages/shop/process_checkout.php`
-- `api/sepay_webhook.php`
-- `admin/index.php`
-- `admin/settings.php`
-- `database/README.md`
+> **Lưu ý:** Cần sửa `database/config.php` cho khớp với biến môi trường trong `docker-compose.yml` (`host=db`).
 
 ---
 
-Neu ban dang tiep quan du an nay de bao tri, hay uu tien kiem tra:
+## ⚙️ Cấu hình quan trọng
 
-1. `SITE_URL` trong `in/config.php`
-2. ket noi DB trong `database/config.php`
-3. dump DB da import du bang chua
-4. quyen ghi cua `storage/` va `assets/`
-5. cac bang phu tro ngoai dump chinh (`review_reactions`, `coupon_newauto`)
+### `in/config.php`
+- `SITE_NAME`, `SITE_URL`, `ASSET_VERSION`
+- Timezone, session path
+- Maintenance mode (bật/tắt toàn bộ front-end)
+- Helper chung, VietQR helper
+- Load `site_settings` từ DB vào session
+
+### `database/config.php`
+- Thông tin kết nối DB, class `Database` với PDO + UTF-8
+
+### `.htaccess`
+- Nén gzip, browser caching, encoding UTF-8, custom error pages
+
+---
+
+## 🗄 Cơ sở dữ liệu
+
+### Các bảng chính
+
+| Nhóm | Bảng |
+|------|------|
+| Sản phẩm | `sach`, `chude` |
+| Người dùng | `users`, `addresses` |
+| Đơn hàng | `donhang`, `chitietdonhang` |
+| Giỏ hàng & Wishlist | `cart`, `wishlist` |
+| Khuyến mãi | `vouchers`, `voucher_usage`, `discount_coupons`, `user_coupons`, `coupon_newauto` |
+| Đánh giá | `book_reviews`, `shop_reviews`, `review_reactions` |
+| Cài đặt | `site_settings`, `slider`, `popup_announcements`, `popup_offers` |
+| Vận chuyển | `shipping_partners` |
+
+### File SQL
+
+| File | Mục đích |
+|------|---------|
+| `database/sql/shoptruyen_with_fk.sql` | Dump chính – import đầu tiên |
+| `INSTALL_EMOJI_REACTIONS.sql` | Tạo bảng `review_reactions` – import thêm |
+
+---
+
+## 🔌 API & Route chính
+
+### Front-end pages
+
+| Route | Chức năng |
+|-------|-----------|
+| `/` | Trang chủ (slider, popup, bộ lọc) |
+| `/pages/shop/products.php` | Danh sách sản phẩm |
+| `/pages/shop/product-detail.php?id=` | Chi tiết sản phẩm |
+| `/pages/shop/cart.php` | Giỏ hàng |
+| `/pages/shop/checkout.php` | Thanh toán |
+| `/pages/user/profile.php` | Hồ sơ tài khoản |
+| `/pages/user/order_detail.php?id=` | Chi tiết đơn hàng |
+| `/pages/user/wishlist.php` | Danh sách yêu thích |
+| `/pages/info/shop-review.php` | Đánh giá shop |
+
+### AJAX / JSON API
+
+| Endpoint | Chức năng |
+|----------|-----------|
+| `/api/cart.php` | Thêm/xóa/cập nhật giỏ hàng |
+| `/api/wishlist.php` | Toggle wishlist |
+| `/api/voucher.php` | Áp dụng mã voucher |
+| `/api/addresses.php` | CRUD địa chỉ giao hàng |
+| `/api/review_reactions.php` | Emoji reaction cho review |
+| `/api/sepay_webhook.php` | Nhận callback thanh toán SePay |
+| `/api/upload_music.php` | Upload nhạc nền |
+
+---
+
+## 💳 Luồng thanh toán
+
+### Đặt hàng
+```
+Giỏ hàng → Checkout → process_checkout.php
+  → Tạo donhang + chitietdonhang
+  → Trừ tồn kho, tăng SoLuongBan
+  → Cập nhật usage voucher/coupon
+  → Gửi email xác nhận
+```
+
+### Thanh toán online (VietQR + SePay)
+```
+User chọn "Chuyển khoản" → Hiển thị QR động (buildTransferCode)
+  → User chuyển khoản
+  → SePay gọi /api/sepay_webhook.php
+  → Xác định order_id từ nội dung chuyển khoản
+  → Cập nhật trạng thái: pending → confirmed
+```
+
+### Coupon chào mừng
+```
+Đăng ký → process_register.php
+  → Đọc cấu hình từ bảng coupon_newauto
+  → Tạo coupon cá nhân → gán vào user_coupons
+  → Hiển thị thông báo mã vừa được tặng
+```
+
+---
+
+## 👤 Phân quyền người dùng
+
+| Vai trò | Quyền hạn |
+|---------|-----------|
+| **Guest** | Xem sản phẩm, giỏ hàng (session), wishlist (session) |
+| **Customer** | Guest + đăng nhập, đặt hàng, lịch sử, đánh giá, quản lý địa chỉ |
+| **Staff** | Customer + `/staff/`, cập nhật trạng thái đơn, gửi email |
+| **Admin** | Tất cả + `/admin/`, quản lý toàn bộ hệ thống |
+
+---
+
+## 📝 Ghi chú & hạn chế
+
+- `database/config.php` hard-code thông tin kết nối, chưa hỗ trợ `.env`
+- `docker-compose.yml` sẵn có nhưng app chưa tự đọc biến môi trường DB
+- Bảng `review_reactions` cần import riêng bằng `INSTALL_EMOJI_REACTIONS.sql`
+- Bảng `coupon_newauto` không có script tạo đầy đủ trong repo
+
+---
+
+## 🔧 Lệnh hữu ích
+
+```bash
+# Backup database
+mysqldump -u root -p shoptruyen > backup.sql
+
+# Import dump chính
+mysql -u root -p shoptruyen < database/sql/shoptruyen_with_fk.sql
+
+# Import emoji reactions
+mysql -u root -p shoptruyen < INSTALL_EMOJI_REACTIONS.sql
+```
+
+**Tắt maintenance mode khẩn cấp:** Truy cập `/emergency_off.php`
+
+---
+
+## 📚 Tài liệu bổ sung
+
+| File | Nội dung |
+|------|---------|
+| [`CHANGELOG.md`](CHANGELOG.md) | Lịch sử cập nhật & lưu ý deploy |
+| [`HUONG_DAN_DEPLOY_123HOST.md`](HUONG_DAN_DEPLOY_123HOST.md) | Hướng dẫn deploy lên shared hosting 123HOST |
+| [`WELCOME_COUPON_README.md`](WELCOME_COUPON_README.md) | Tài liệu hệ thống coupon chào mừng |
+| [`docx/DATABASE_SCHEMA.md`](docx/DATABASE_SCHEMA.md) | Schema đầy đủ các bảng |
+| [`docx/OPTIMIZATION_GUIDE.md`](docx/OPTIMIZATION_GUIDE.md) | Hướng dẫn tối ưu hiệu suất |
+| [`database/README.md`](database/README.md) | Hướng dẫn thao tác DB |
+
+---
+
+<div align="center">
+
+Made with ❤️ by **EmBeHocCode**
+
+</div>
+
